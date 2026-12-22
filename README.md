@@ -1,4 +1,4 @@
-# Linking Water Retention and Electrical Conductivity in Unsaturated Soils: A Coupled Petrophysical Framework
+# Hyprop_Geotom_analysis
 
 Data and code archive supporting the manuscript:
 
