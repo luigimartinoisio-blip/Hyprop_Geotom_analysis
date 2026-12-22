@@ -22,84 +22,8 @@ TABLES_DIR.mkdir(parents=True, exist_ok=True)
 # -------------------------------------------------------------
 # 1. GRAIN SIZE DISTRIBUTION TABLE
 # -------------------------------------------------------------
-RAW_EXCEL = PROJECT_ROOT / "data" / "raw" / "grain_size" / "Table 1_Granulometria Musicista.xls"
-
-df_raw = pd.read_excel(RAW_EXCEL)
-
-METADATA = {
-    'Sand_R': {'Domain': 'Commercial Quartz Reference', 'Depth_m': 'N/A', 'USDA': 'Sand'},
-    'ML7':    {'Domain': 'Crown Detachment Zone',       'Depth_m': 0.0,   'USDA': 'Loam'},
-    'ML4':    {'Domain': 'Intermediate Steep-Slope',    'Depth_m': 0.5,   'USDA': 'Loam'},
-    'ML3':    {'Domain': 'Intermediate Steep-Slope',    'Depth_m': 0.0,   'USDA': 'Clay Loam'},
-    'ML1':    {'Domain': 'Lower Counterslope Transition','Depth_m': 0.0,   'USDA': 'Silt Loam'},
-    'ML9':    {'Domain': 'Crown Detachment Zone',       'Depth_m': 0.5,   'USDA': 'Silt Loam'},
-    'ML5':    {'Domain': 'Upper Counterslope ERT Head', 'Depth_m': 0.0,   'USDA': 'Silty Clay Loam'},
-    'ML6':    {'Domain': 'Upper Counterslope ERT Head', 'Depth_m': 0.5,   'USDA': 'Silty Clay'},
-    'ML8':    {'Domain': 'Crown Detachment Zone',       'Depth_m': 0.5,   'USDA': 'Silt Loam'},
-    'ML10':   {'Domain': 'Active Toe Accumulation',     'Depth_m': 0.0,   'USDA': 'Silty Clay Loam'},
-    'ML2':    {'Domain': 'Secondary Counterslope',      'Depth_m': 0.5,   'USDA': 'Silty Clay Loam'}
-}
-
-fraction_names = [
-    'f_1_2mm_pct',
-    'f_05_1mm_pct',
-    'f_025_05mm_pct',
-    'f_0125_025mm_pct',
-    'f_0063_0125mm_pct',
-    'f_0032_0063mm_pct',
-    'f_0016_0032mm_pct',
-    'f_0008_0016mm_pct',
-    'f_0004_0008mm_pct',
-    'f_0002_0004mm_pct',
-    'f_clay_lt_0002mm_pct'
-]
-
-raw_samples = ['ML1', 'ML2', 'ML3', 'ML4', 'ML5', 'ML6', 'ML7', 'ML8', 'ML9', 'ML10']
-
-grain_rows = []
-for i, s in enumerate(raw_samples):
-    vals = df_raw.iloc[2:13, 16+i].values.astype(float)
-    sand = round(float(np.sum(vals[:5])), 1)
-    silt = round(float(np.sum(vals[5:10])), 1)
-    clay = round(float(vals[10]), 1)
-    diff = round(100.0 - (sand + silt + clay), 1)
-    silt = round(silt + diff, 1)
-    fines = round(silt + clay, 1)
-    
-    row = {
-        'Sample_ID': s,
-        'Morpho_Structural_Domain': METADATA[s]['Domain'],
-        'Sampling_Depth_m': METADATA[s]['Depth_m'],
-        'USDA_Class': METADATA[s]['USDA'],
-        'Sand_pct': sand,
-        'Silt_pct': silt,
-        'Clay_pct': clay,
-        'Fines_pct': fines
-    }
-    for fname, val in zip(fraction_names, vals):
-        row[fname] = round(float(val), 2)
-    grain_rows.append(row)
-
-sand_r_row = {
-    'Sample_ID': 'Sand_R',
-    'Morpho_Structural_Domain': METADATA['Sand_R']['Domain'],
-    'Sampling_Depth_m': METADATA['Sand_R']['Depth_m'],
-    'USDA_Class': METADATA['Sand_R']['USDA'],
-    'Sand_pct': 100.0,
-    'Silt_pct': 0.0,
-    'Clay_pct': 0.0,
-    'Fines_pct': 0.0
-}
-for fname in fraction_names:
-    sand_r_row[fname] = 0.0
-sand_r_row['f_05_1mm_pct'] = 100.0
-grain_rows.append(sand_r_row)
-
-df_grain_out = pd.DataFrame(grain_rows)
-df_grain_out['sort_key'] = df_grain_out['Fines_pct']
-df_grain_out.loc[df_grain_out['Sample_ID'] == 'Sand_R', 'sort_key'] = -1.0
-df_grain_out = df_grain_out.sort_values('sort_key').drop(columns=['sort_key'])
-
+GRAIN_INPUT = PROJECT_ROOT / "data" / "processed" / "grain_size_distribution.csv"
+df_grain_out = pd.read_csv(GRAIN_INPUT)
 grain_csv_path = TABLES_DIR / "grain_size_distribution.csv"
 df_grain_out.to_csv(grain_csv_path, index=False, encoding='utf-8-sig')
 print(f"Saved: {grain_csv_path}")

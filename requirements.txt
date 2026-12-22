@@ -1,8 +1,4 @@
 numpy>=1.24
 pandas>=2.0
 scipy>=1.10
-matplotlib>=3.7
-openpyxl>=3.1
-xlrd>=2.0
-mpltern>=1.0
 tabulate>=0.9

@@ -1,5 +1,5 @@
 ﻿Sample_ID,Morpho_Structural_Domain,Sampling_Depth_m,USDA_Class,Sand_pct,Silt_pct,Clay_pct,Fines_pct,f_1_2mm_pct,f_05_1mm_pct,f_025_05mm_pct,f_0125_025mm_pct,f_0063_0125mm_pct,f_0032_0063mm_pct,f_0016_0032mm_pct,f_0008_0016mm_pct,f_0004_0008mm_pct,f_0002_0004mm_pct,f_clay_lt_0002mm_pct
-Sand_R,Commercial Quartz Reference,N/A,Sand,100.0,0.0,0.0,0.0,0.0,100.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Sand_R,Commercial Quartz Reference,,Sand,100.0,0.0,0.0,0.0,0.0,100.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 ML7,Crown Detachment Zone,0.0,Loam,40.1,41.7,18.2,59.9,10.6,9.37,7.27,7.21,5.61,3.94,7.61,10.57,8.5,11.09,18.24
 ML4,Intermediate Steep-Slope,0.5,Loam,28.4,46.9,24.7,71.6,8.0,6.24,5.45,3.45,5.27,3.94,9.95,12.65,9.58,10.73,24.73
 ML3,Intermediate Steep-Slope,0.0,Clay Loam,23.2,49.5,27.3,76.8,5.45,4.42,3.83,5.39,4.15,3.99,9.62,12.44,10.46,12.94,27.29
