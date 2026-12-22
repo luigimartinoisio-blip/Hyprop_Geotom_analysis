@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use these data or scripts, please cite this archive and the accompanying manuscript."
+title: "Linking Water Retention and Electrical Conductivity in Unsaturated Soils: A Coupled Petrophysical Framework (Data and Code)"
+version: "1.0.0"
+date-released: "2026-12-22"
+license: MIT
+authors:
+  - family-names: Martino
+    given-names: Luigi
+    affiliation: "CNR-IMIOT; University of Basilicata"
+  - family-names: Uhlemann
+    given-names: Sebastian
+    affiliation: "University of Bremen"
+  - family-names: Calamita
+    given-names: Giuseppe
+    affiliation: "CNR-IMIOT"
+  - family-names: Cavalcante
+    given-names: Francesco
+    affiliation: "CNR-IMIOT"
+  - family-names: Lettino
+    given-names: Antonio
+    affiliation: "CNR-IMIOT"
+  - family-names: Canora
+    given-names: Filomena
+    affiliation: "University of Basilicata"
+  - family-names: Perrone
+    given-names: Angela
+    affiliation: "CNR-IMIOT"
